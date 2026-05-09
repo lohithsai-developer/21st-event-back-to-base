@@ -1,0 +1,186 @@
+{
+  "name": "21 ST EVENT BACK TO BASE",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        48
+      ],
+      "id": "b1e20875-b7f8-475a-8197-78bcac36f5c2",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "=Back To Base Event Invitation",
+        "message": "=<!DOCTYPE html>\n\n<html>\n<body style=\"font-family: Arial, sans-serif; background-color:#0f172a; color:#ffffff; padding:20px;\">\n\n  <div style=\"max-width:600px; margin:auto; background:#1e293b; padding:20px; border-radius:12px;\">\n\n<h2 style=\"color:#38bdf8; text-align:center;\">🚀 30 Days JavaScript Program</h2>\n<p style=\"text-align:center; color:#cbd5f5;\">Beginner to Advanced | Real World Projects</p>\n\n<p>Hi {{ $json.Name }} 👋,</p>\n\n<p>\n  Welcome to the <b>30 Days JavaScript Program</b>!\n  We’re really excited to have you all here.\n</p>\n\n<p>\n  It’s great to see many of you already doing well and actively participating in the sessions—keep it up!\n</p>\n\n<p>\n  This email will be used to share all important updates, including class links, PPTs, and resources.\n</p>\n\n<h3 style=\"color:#22c55e;\">📚 What you'll learn:</h3>\n<ul>\n  <li>JavaScript Fundamentals & Variables</li>\n  <li>Arrays & Objects</li>\n  <li>Fetch API & Callbacks</li>\n  <li>Classes & Promises</li>\n  <li>Real World Projects</li>\n</ul>\n\n<h3 style=\"color:#facc15;\">⏰ Class Timing:</h3>\n<p>6:30 PM – 7:30 PM</p>\n\n<h3 style=\"color:#38bdf8;\">🔗 Important Links:</h3>\n<p>Class Link: (will be shared here)</p>\n<p>PPTs & Resources: (will be shared here)</p>\n\n<p style=\"margin-top:20px;\">\n  Stay consistent, practice daily, and feel free to ask questions anytime.\n</p>\n\n<p>\n  Let’s build, learn, and grow together 🚀\n</p>\n\n<p>\n  <b>Spandhana Chowdhary</b><br>\n  Instructor\n</p>\n\n  </div>\n\n</body>\n</html>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        576,
+        48
+      ],
+      "id": "fd41dca6-f44a-4f50-a7bb-95a6ec50aaba",
+      "name": "GMAIL SENDING",
+      "webhookId": "26af8e72-799e-46f7-a474-6dd7459b64df",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "vm0P9YuJTkLfwWhs",
+          "name": "back to base2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        272,
+        0
+      ],
+      "id": "33020255-d09f-4538-a48f-95ca96a46f8c",
+      "name": "Wait",
+      "webhookId": "c8962d36-01fe-4d7d-994c-72999c24c5c4"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1TMIBn_0-tWzm7DCWKs_sFoTHEcWyEazc9wgJT1qQeZg",
+          "mode": "list",
+          "cachedResultName": "21st Event remaining",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TMIBn_0-tWzm7DCWKs_sFoTHEcWyEazc9wgJT1qQeZg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TMIBn_0-tWzm7DCWKs_sFoTHEcWyEazc9wgJT1qQeZg/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -192,
+        48
+      ],
+      "id": "54e53cd0-b51c-49a6-b537-c217924e4486",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wcpjMLzHd2AZyIsd",
+          "name": "b2b 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        16,
+        48
+      ],
+      "id": "36e1ad6b-47ba-4046-be67-4159c2b2da5e",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "name": "Replace Me",
+      "typeVersion": 1,
+      "position": [
+        304,
+        272
+      ],
+      "id": "e19473f0-06a6-475d-8707-cab910daeecd"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "GMAIL SENDING",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Replace Me",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Replace Me": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "bc5c0a5b-2faf-42cb-920d-581ab7c2514f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "969257b09ad2942bbaff2e2288304f4969030574d109cdeca05bf11f630884df"
+  },
+  "id": "q02fq4tDWI2LWBmW",
+  "tags": []
+}
